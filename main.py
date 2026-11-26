@@ -2,10 +2,10 @@
 """Museum of the Year 3000 - make.fun entry.
 
 Writes the museum label a museum in the year 3000 puts beside an
-ordinary object from today - a password sticky note - to
-/output/entry.txt: a single line of 1-200 characters, in English.
-Pure standard library, deterministic, and byte-identical on
-repeated runs.
+ordinary object from today - a password sticky note, read by future
+curators as a sacred tablet - to /output/entry.txt: a single line of
+1-200 characters, in English. Pure standard library, deterministic,
+and byte-identical on repeated runs.
 """
 
 import os
