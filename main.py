@@ -11,14 +11,14 @@ repeated runs.
 import os
 
 LINE = (
-    "Exhibit 12: \"Password Sticky Note.\" Sacred tablet. The faithful "
-    "pinned their secret words to the shrine wall, in plain sight, "
-    "so the gods could read them."
+    "Exhibit 12: \"Password Sticky Note.\" Sacred tablet. Believers "
+    "pinned their secret words to the shrine wall in plain sight, "
+    "so the gods \u2014 and everyone \u2014 could read them."
 )
 
 
-def check_line(line: str) -> str:
-    """Check the entry line: a single line of 1-200 characters."""
+def validate_line(line: str) -> str:
+    """Validate the entry line: a single line of 1-200 characters."""
     cleaned = line.strip()
     if not 1 <= len(cleaned) <= 200:
         raise ValueError(f"entry must be 1-200 characters, got {len(cleaned)}")
@@ -28,7 +28,7 @@ def check_line(line: str) -> str:
 
 
 def main() -> None:
-    entry = check_line(LINE)
+    entry = validate_line(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(entry + "\n")
