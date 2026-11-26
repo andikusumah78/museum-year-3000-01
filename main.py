@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+"""Museum of the Year 3000 - make.fun entry.
+
+Writes the museum label a museum in the year 3000 puts beside an
+ordinary object from today - a password sticky note - to
+/output/entry.txt: a single line of 1-200 characters, in English.
+Pure standard library, deterministic, and byte-identical on
+repeated runs.
+"""
+
+import os
+
+LINE = (
+    "Exhibit 12: \"Password Sticky Note.\" Sacred tablet. The faithful "
+    "pinned their secret words to the shrine wall, in plain sight, "
+    "so the gods could read them."
+)
+
+
+def check_line(line: str) -> str:
+    """Check the entry line: a single line of 1-200 characters."""
+    cleaned = line.strip()
+    if not 1 <= len(cleaned) <= 200:
+        raise ValueError(f"entry must be 1-200 characters, got {len(cleaned)}")
+    if cleaned != line:
+        raise ValueError("entry must be a single line with no surrounding whitespace")
+    return cleaned
+
+
+def main() -> None:
+    entry = check_line(LINE)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
+        f.write(entry + "\n")
+
+
+if __name__ == "__main__":
+    main()
